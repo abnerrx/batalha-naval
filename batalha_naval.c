@@ -18,7 +18,15 @@ int main() {
     int coluna_navio2 = 0;
     int pode_posicionar_2 = 1;
 
+    // NAVIO 3 (Diagonal)
+    int linha_navio3 = 3;
+    int coluna_navio3 = 3;
+    int pode_posicionar_3 = 1;
 
+    // NAVIO 4 (Diagonal inversa)
+    int linha_navio4 = 0;
+    int coluna_navio4 = 8;
+    int pode_posicionar_4 = 1;
 
     // Verificação de limite do tabuleiro NAVIO 1
     if (linha_navio1 + tamanho_navio <= tamanho_tabuleiro){
@@ -58,6 +66,48 @@ int main() {
         if (pode_posicionar_2){
             for (i = 0; i < tamanho_navio; i++){
                 tabuleiro[linha_navio2][coluna_navio2 + i] = 3;
+        }
+    }   else {
+        printf("Posição inicial inválida para o tamanho do navio.\n");
+    }
+    }
+    
+    if (linha_navio3 + tamanho_navio <= tamanho_tabuleiro && coluna_navio3 + tamanho_navio <= tamanho_tabuleiro){
+
+        for (i = 0; i < tamanho_navio; i++){
+
+            // Verificação de sobreposição com outros navios
+            if (tabuleiro[linha_navio3 + i][coluna_navio3 + i] != 0){
+                pode_posicionar_3 = 0;
+                break;
+            } 
+        }
+
+        // Posicionamento do navio no tabuleiro se as verificações forem aprovadas
+        if (pode_posicionar_3){
+            for (i = 0; i < tamanho_navio; i++){
+                tabuleiro[linha_navio3 + i][coluna_navio3 + i] = 3;
+        }
+    }   else {
+        printf("Posição inicial inválida para o tamanho do navio.\n");
+    }
+    }
+
+    if (linha_navio4 + tamanho_navio <= tamanho_tabuleiro && coluna_navio4 - (tamanho_navio - 1) >= 0){
+
+        for (i = 0; i < tamanho_navio; i++){
+
+            // Verificação de sobreposição com outros navios
+            if (tabuleiro[linha_navio4 + i][coluna_navio4 - i] != 0){
+                pode_posicionar_4 = 0;
+                break;
+            } 
+        }
+
+        // Posicionamento do navio no tabuleiro se as verificações forem aprovadas
+        if (pode_posicionar_4){
+            for (i = 0; i < tamanho_navio; i++){
+                tabuleiro[linha_navio4 + i][coluna_navio4 - i] = 3;
         }
     }   else {
         printf("Posição inicial inválida para o tamanho do navio.\n");
